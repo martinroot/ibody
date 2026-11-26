@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0e0e12">
+<meta name="description" content="Transform your photos into stunning AI-powered videos. Professional image-to-video generation with advanced AI models.">
+<title>iBody - AI Video Generator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6df6'/%3E%3Cpath d='M25 19l22 13-22 13z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark">
+<div id="app">
+  <header class="topbar">
+    <a class="logo" href="#" data-tab="explore" aria-label="iBody home">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h5.2v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Zm9.3-2.5h4.2A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-4.2V3Zm2.1 5.4v8.2l6-4.1-6-4.1Z"/></svg></span>
+      <span class="logo-text">iBody</span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-pill" title="Stars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span id="starCount">0</span></button>
+      <button class="icon-pill" title="Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m16 11 5-3v8l-5-3"/></svg></button>
+      <button class="icon-pill" title="Apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1Zm0 10H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1Zm10-10h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1Zm0 10h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1Z"/></svg></button>
+    </div>
+  </header>
+
+  <div class="banner"><span>#1 ADULT VIDEO GENERATOR</span></div>
+
+  <div class="toolbar">
+    <nav class="tabs">
+      <button class="tab active" data-tab="explore">Explore</button>
+      <button class="tab" data-tab="collection">Collection</button>
+      <button class="tab" data-tab="train">Train</button>
+      <span class="promo-mini">300 Credits!<br><small>For 1st Training</small></span>
+    </nav>
+    <div class="filterbar" id="filterbar">
+      <button class="round-btn" id="searchToggle" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+      <button class="round-btn" id="favToggle" title="Favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg></button>
+      <div class="dropdown">
+        <button class="chip dropdown-btn" id="catBtn">All <span class="caret">▾</span></button>
+        <div class="dropdown-menu" id="catMenu"></div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="searchrow" id="searchrow" hidden>
+      <input id="searchInput" type="search" placeholder="Search models, templates, creators…" autocomplete="off">
+      <div class="tagfilters" id="tagFilters"></div>
+    </div>
+  </div>
+
+  <main>
+    <section id="view-explore" class="view active">
+      <div class="grid" id="grid"></div>
+      <div class="pager" id="pager"></div>
+    </section>
+    <section id="view-collection" class="view"></section>
+    <section id="view-train" class="view"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-links"><a href="#" data-info="Support">Support</a><a href="#" data-info="Submit a Request">Submit a Request</a><a href="#" data-info="Privacy Policy">Privacy Policy</a><a href="#" data-info="Terms of Use">Terms of Use</a><a href="#" data-info="Telegram">Telegram</a><a href="#" data-info="Content Removal">Content Removal</a><a href="#" data-info="API">API</a></div>
+    <div class="company">Origin AI LTD</div>
+    <div class="address">Registered address: Unit 25, Nia Mall, Saleuff Street, Apia Samoa</div>
+  </footer>
+</div>
+
+<div class="modal" id="player" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="player-box">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <video id="video" controls playsinline preload="metadata"></video>
+    <div class="player-meta"><div class="player-title" id="playerTitle"></div><div class="player-user" id="playerUser"></div></div>
+    <div class="player-actions"><button id="likeBtn">♡ Like</button><button data-close>Close</button></div>
+  </div>
+</div>
+
+<div class="gate" id="gate" hidden>
+  <div class="gate-box">
+    <h2>Welcome</h2>
+    <p>🔞 You must be 18+ to use this website.</p>
+    <p>📌 You can’t use other people’s photos without their permission.</p>
+    <p>🧑‍⚖️ You are solely responsible for the videos and images you generate.</p>
+    <p class="gate-small">By continuing to use, you agree to the rules above.</p>
+    <button id="gateContinue">Continue</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
